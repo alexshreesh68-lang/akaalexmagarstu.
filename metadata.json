@@ -1,0 +1,6 @@
+{
+  "name": "Alex Shreesh Logistics Presentation",
+  "description": "Interactive 14-slide black and electric blue modern logistics presentation deck by Alex Shreesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

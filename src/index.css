@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-electric-blue: #0019ff;
+  --color-electric-blue-hover: #1a31ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Bidirectional Scroll Down / Scroll Up Reveal Animations (compositor-only) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 52px, 0) scale(0.985);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+[data-reveal="above"] .scroll-reveal,
+.scroll-reveal[data-reveal="above"] {
+  opacity: 0;
+  transform: translate3d(0, -52px, 0) scale(0.985);
+}
+
+[data-reveal="below"] .scroll-reveal,
+.scroll-reveal[data-reveal="below"] {
+  opacity: 0;
+  transform: translate3d(0, 52px, 0) scale(0.985);
+}
+
+[data-reveal="visible"] .scroll-reveal,
+.scroll-reveal[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.scroll-reveal-delay-1 {
+  transition-delay: 80ms;
+}
+
+.scroll-reveal-delay-2 {
+  transition-delay: 160ms;
+}
+
+.scroll-reveal-delay-3 {
+  transition-delay: 240ms;
+}
+
+/* Subtle opposing horizontal drift for chevrons during scroll reveal */
+.chevron-reveal-left {
+  opacity: 0;
+  transform: translate3d(-44px, 0, 0);
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chevron-reveal-right {
+  opacity: 0;
+  transform: translate3d(44px, 0, 0);
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal="visible"] .chevron-reveal-left,
+[data-reveal="visible"] .chevron-reveal-right,
+.chevron-reveal-left[data-reveal="visible"],
+.chevron-reveal-right[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Smooth ambient color-mixing glow behind real photos */
+@keyframes ambientColorMix {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(0, -10px, 0) scale(1.06);
+  }
+}
+
+.ambient-color-mix {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 25, 255, 0.38) 0%,
+    rgba(30, 58, 138, 0.18) 38%,
+    rgba(0, 0, 0, 0) 72%
+  );
+  filter: blur(42px);
+  animation: ambientColorMix 7s ease-in-out infinite;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Natural subtle edge color-mixing overlay on real photos */
+.photo-edge-blend {
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0, 8, 36, 0.34) 80%, rgba(0, 0, 0, 0.78) 100%),
+    linear-gradient(135deg, rgba(0, 25, 255, 0.12) 0%, transparent 42%, rgba(0, 0, 0, 0.25) 100%);
+  pointer-events: none;
+}
+
+/* Dual-tone cobalt + warm studio-amber ambient glow for creator studio showcase */
+.ambient-color-mix-studio {
+  background:
+    radial-gradient(ellipse at 30% 48%, rgba(0, 25, 255, 0.36) 0%, rgba(0, 25, 255, 0.12) 34%, transparent 66%),
+    radial-gradient(ellipse at 72% 52%, rgba(245, 158, 11, 0.16) 0%, rgba(180, 83, 9, 0.08) 36%, transparent 68%);
+  filter: blur(50px);
+  animation: ambientColorMix 8s ease-in-out infinite;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Soft studio edge blend honoring real warm LED booth light + electric cobalt stage */
+.photo-edge-blend-studio {
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0, 8, 32, 0.36) 82%, rgba(0, 0, 0, 0.8) 100%),
+    linear-gradient(135deg, rgba(0, 25, 255, 0.16) 0%, transparent 46%, rgba(245, 158, 11, 0.14) 100%);
+  pointer-events: none;
+}
+
+/* Color-mixed floating audio player surface & subtle playing glow */
+.player-color-mix {
+  background:
+    linear-gradient(135deg, rgba(0, 25, 255, 0.22) 0%, rgba(5, 7, 17, 0.9) 46%, rgba(245, 158, 11, 0.14) 100%);
+  box-shadow:
+    0 18px 44px -10px rgba(0, 0, 0, 0.82),
+    0 0 28px -8px rgba(0, 25, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@keyframes playerPulseGlow {
+  0%, 100% {
+    box-shadow:
+      0 18px 44px -10px rgba(0, 0, 0, 0.82),
+      0 0 28px -8px rgba(0, 25, 255, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  50% {
+    box-shadow:
+      0 18px 48px -10px rgba(0, 0, 0, 0.85),
+      0 0 36px -6px rgba(0, 25, 255, 0.62),
+      0 0 22px -10px rgba(245, 158, 11, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+}
+
+.player-color-mix-playing {
+  animation: playerPulseGlow 3.6s ease-in-out infinite;
+}
+
+/* Cobalt + warm studio-amber color-mixed instrument Play / Stop vibe button */
+.vibe-btn {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 25, 255, 0.56) 0%,
+    rgba(8, 12, 28, 0.86) 55%,
+    rgba(245, 158, 11, 0.34) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.72),
+    0 0 18px -6px rgba(0, 25, 255, 0.42);
+}
+
+.vibe-btn:hover {
+  border-color: rgba(102, 119, 255, 0.85);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 25, 255, 0.78) 0%,
+    rgba(10, 16, 40, 0.9) 55%,
+    rgba(245, 158, 11, 0.46) 100%
+  );
+}
+
+@keyframes vibePulseGlow {
+  0%, 100% {
+    box-shadow:
+      0 8px 22px -6px rgba(0, 0, 0, 0.75),
+      0 0 18px -4px rgba(0, 25, 255, 0.65),
+      0 0 12px -4px rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 8px 24px -6px rgba(0, 0, 0, 0.78),
+      0 0 28px -2px rgba(0, 25, 255, 0.82),
+      0 0 18px -2px rgba(245, 158, 11, 0.62);
+  }
+}
+
+.vibe-btn-active {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 25, 255, 0.92) 0%,
+    rgba(46, 72, 255, 0.85) 58%,
+    rgba(245, 158, 11, 0.78) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.55);
+  animation: vibePulseGlow 2.2s ease-in-out infinite;
+}
+
+.vibe-card-active {
+  border-color: rgba(77, 98, 255, 0.85) !important;
+  box-shadow:
+    0 16px 36px -14px rgba(0, 0, 0, 0.8),
+    0 0 28px -8px rgba(0, 25, 255, 0.55),
+    0 0 18px -8px rgba(245, 158, 11, 0.35);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-enter {
+  animation: modalFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-reveal,
+  [data-reveal="above"] .scroll-reveal,
+  [data-reveal="below"] .scroll-reveal,
+  .scroll-reveal[data-reveal="above"],
+  .scroll-reveal[data-reveal="below"],
+  .chevron-reveal-left,
+  .chevron-reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ambient-color-mix,
+  .ambient-color-mix-studio,
+  .player-color-mix-playing,
+  .vibe-btn-active,
+  .modal-enter {
+    animation: none !important;
+  }
+}
+
+.deck-stage-text-shadow {
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
